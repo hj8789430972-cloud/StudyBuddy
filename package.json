@@ -1,0 +1,25 @@
+{
+  "name": "studybuddy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "StudyBuddy — AI-powered personal study assistant with RAG, Quiz Generator, BKT Knowledge Tracing, and Spaced Repetition",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server start",
+    "migrate": "node server/src/db/migrations.js",
+    "seed": "npm --prefix server run seed",
+    "validate:kb": "node data/scripts/validate_kb.js",
+    "ingest:kb": "node data/scripts/ingest_kb.js",
+    "test": "node --test server/tests/api.test.mjs",
+    "benchmark": "node server/tests/benchmark.mjs",
+    "eval:all": "python3 ml/evaluate_rag.py && python3 ml/evaluate_kt_recs.py && python3 ml/evaluate_quiz_gen.py"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

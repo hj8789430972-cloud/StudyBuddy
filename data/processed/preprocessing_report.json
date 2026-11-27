@@ -1,0 +1,28 @@
+{
+  "knowledge_base": {
+    "input_records": 6,
+    "dropped_missing_fields": 0,
+    "dropped_duplicates": 0,
+    "dropped_invalid_answer_key": 0,
+    "dropped_pii": 0,
+    "valid_records": 6,
+    "splits": {
+      "train": 4,
+      "validation": 1,
+      "test": 1
+    }
+  },
+  "student_interactions": {
+    "source_file": "data/sample/synthetic_student_interactions.csv",
+    "is_synthetic_source": true,
+    "input_rows": 3596,
+    "dropped_invalid": 0,
+    "valid_rows": 3596,
+    "unique_students": 80,
+    "splits": {
+      "train": 2303,
+      "validation": 662,
+      "test": 631
+    }
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+client/dist/
+.env
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+__pycache__/
+*.pyc
+.DS_Store
+data/raw/*.zip
+data/raw/*.tar.gz
+data/raw/*.csv
+data/raw/*.json
+!data/raw/.gitkeep
+

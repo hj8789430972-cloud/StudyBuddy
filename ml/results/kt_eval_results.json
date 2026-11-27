@@ -1,0 +1,74 @@
+{
+  "dataset_origin": "synthetic_benchmark (data/sample/synthetic_student_interactions.csv)",
+  "is_synthetic": true,
+  "train_attempts": 2303,
+  "fitted_bkt_params_per_topic": {
+    "Calculus: Chain Rule & Derivatives": {
+      "p_init": 0.25,
+      "p_transit": 0.16,
+      "p_guess": 0.28,
+      "p_slip": 0.1,
+      "train_log_loss": 0.541
+    },
+    "Algorithms & Complexity": {
+      "p_init": 0.45,
+      "p_transit": 0.16,
+      "p_guess": 0.28,
+      "p_slip": 0.06,
+      "train_log_loss": 0.4726
+    },
+    "Probability & Bayes Theorem": {
+      "p_init": 0.25,
+      "p_transit": 0.1,
+      "p_guess": 0.15,
+      "p_slip": 0.06,
+      "train_log_loss": 0.5176
+    },
+    "Cellular Respiration": {
+      "p_init": 0.25,
+      "p_transit": 0.22,
+      "p_guess": 0.28,
+      "p_slip": 0.06,
+      "train_log_loss": 0.4744
+    },
+    "Reading Comprehension & Inference": {
+      "p_init": 0.45,
+      "p_transit": 0.16,
+      "p_guess": 0.22,
+      "p_slip": 0.1,
+      "train_log_loss": 0.4861
+    }
+  },
+  "evaluation": {
+    "test_attempts": 631,
+    "test_students": 14,
+    "baseline_weighted_accuracy": {
+      "auc_roc": 0.7399,
+      "auc_95_ci": [
+        0.6948,
+        0.7849
+      ],
+      "log_loss": 0.5468,
+      "brier_score": 0.1796,
+      "accuracy": 0.7322,
+      "rec_precision_at_2": 0.3214,
+      "rec_precision_at_3": 0.2381,
+      "rec_ndcg_at_2": 0.5773,
+      "rec_ndcg_at_3": 0.5933
+    },
+    "advanced_bkt": {
+      "auc_roc": 0.779,
+      "auc_95_ci": [
+        0.7359,
+        0.8251
+      ],
+      "log_loss": 0.4904,
+      "brier_score": 0.1602,
+      "accuracy": 0.7655,
+      "rec_precision_at_2": 0.2857,
+      "rec_precision_at_3": 0.2143,
+      "rec_ndcg_at_2": 0.552,
+      "rec_ndcg_at_3": 0.5279
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "description": "Manually verified held-out Q&A and retrieval evaluation set (strictly separate from seed/training examples).",
+  "corpus_passages": [
+    {
+      "passage_id": "doc_calc_chain",
+      "title": "Calculus I: Derivatives & The Chain Rule",
+      "subject": "Mathematics",
+      "text": "The derivative of a function f(x) measures the instantaneous rate of change of f with respect to x, formally defined as the limit f'(x) = lim_{h->0} (f(x+h) - f(x)) / h. When differentiating a composite function f(x) = g(h(x)), we apply the Chain Rule: f'(x) = g'(h(x)) * h'(x). In Leibniz notation, if y = g(u) and u = h(x), then dy/dx = (dy/du) * (du/dx)."
+    },
+    {
+      "passage_id": "doc_calc_rules",
+      "title": "Calculus I: Product and Quotient Rules",
+      "subject": "Mathematics",
+      "text": "Common derivative rules include the Power Rule d/dx[x^n] = n*x^(n-1), the Product Rule d/dx[u*v] = u'*v + u*v', and the Quotient Rule d/dx[u/v] = (u'*v - u*v') / v^2. Always check whether the inner function itself is composite before stopping."
+    },
+    {
+      "passage_id": "doc_cs_binsearch",
+      "title": "Algorithms: Binary Search & Asymptotic Complexity",
+      "subject": "Computer Science",
+      "text": "Binary Search locates a target value within a sorted array by repeatedly dividing the search interval in half. Compare the target to the middle element mid = left + (right - left) // 2. Using left + (right - left) // 2 avoids integer overflow in fixed-width integer languages. Because each step eliminates half of the remaining candidate elements, Binary Search runs in O(log n) worst-case time and O(1) auxiliary space when implemented iteratively."
+    },
+    {
+      "passage_id": "doc_cs_precond",
+      "title": "Algorithms: Sorting vs Linear Search Preconditions",
+      "subject": "Computer Science",
+      "text": "Binary Search requires a monotonic or sorted precondition; on unsorted data, a linear scan O(n) or sorting first O(n log n) is required. Merge Sort guarantees O(n log n) worst-case time using O(n) auxiliary space."
+    },
+    {
+      "passage_id": "doc_stat_bayes",
+      "title": "Probability: Bayes Theorem & Conditional Independence",
+      "subject": "Statistics",
+      "text": "Bayes' Theorem relates the conditional probability P(A|B) to its reverse P(B|A): P(A|B) = [P(B|A) * P(A)] / P(B). Here P(A) is the prior probability, P(B|A) is the likelihood, P(B) is the marginal evidence, and P(A|B) is the posterior probability."
+    },
+    {
+      "passage_id": "doc_stat_bkt",
+      "title": "Educational Data Mining: Bayesian Knowledge Tracing",
+      "subject": "Statistics",
+      "text": "In Bayesian Knowledge Tracing (BKT), student mastery L_t is modeled as a latent binary state updated after each observed quiz attempt using guess probability P(G), slip probability P(S), and learning transition probability P(T)."
+    },
+    {
+      "passage_id": "doc_bio_glycolysis",
+      "title": "Cellular Biology: Respiration & Glycolysis",
+      "subject": "Biology",
+      "text": "Cellular respiration converts biochemical energy from glucose into adenosine triphosphate (ATP). The overall aerobic equation is C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O + energy (ATP). Glycolysis in the cytosol splits glucose into two pyruvate molecules, netting 2 ATP and 2 NADH."
+    },
+    {
+      "passage_id": "doc_bio_oxphos",
+      "title": "Cellular Biology: Krebs Cycle & Oxidative Phosphorylation",
+      "subject": "Biology",
+      "text": "The Citric Acid (Krebs) Cycle in the mitochondrial matrix oxidizes acetyl-CoA, generating NADH, FADH2, and CO2. Oxidative phosphorylation on the inner mitochondrial membrane uses the electron transport chain and chemiosmosis via ATP synthase to produce roughly 28-34 ATP."
+    },
+    {
+      "passage_id": "doc_eng_reading",
+      "title": "Critical Reading: Identifying Main Idea & Author Tone",
+      "subject": "English & Critical Reading",
+      "text": "In passage-based reading comprehension, distinguish between explicitly stated facts and warranted inferences. An inference must follow logically from evidence in the text without introducing outside assumptions. Extreme absolutes like always or never in answer choices often signal an unsupported distractor unless echoed in the passage."
+    },
+    {
+      "passage_id": "doc_phys_newtons",
+      "title": "Classical Mechanics: Newton's Second Law & Impulse",
+      "subject": "Physics",
+      "text": "Newton's second law states that net force equals the time rate of change of linear momentum, F_net = dp/dt, which reduces to F_net = m*a for constant mass. Impulse J equals the integral of force over time and equals the change in momentum delta_p."
+    }
+  ],
+  "eval_queries": [
+    {
+      "query_id": "eval_01",
+      "query": "How do you differentiate a nested composite function g(h(x))?",
+      "expected_passage_id": "doc_calc_chain",
+      "reference_keywords": ["chain rule", "g'(h(x))", "h'(x)", "composite"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_02",
+      "query": "Why use left + (right - left) // 2 instead of (left + right) // 2 in binary search?",
+      "expected_passage_id": "doc_cs_binsearch",
+      "reference_keywords": ["integer overflow", "middle", "O(log n)"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_03",
+      "query": "What happens if we run binary search on an unsorted array?",
+      "expected_passage_id": "doc_cs_precond",
+      "reference_keywords": ["sorted", "linear scan", "O(n)"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_04",
+      "query": "In Bayes' theorem, which term is the likelihood and which is the posterior?",
+      "expected_passage_id": "doc_stat_bayes",
+      "reference_keywords": ["P(B|A)", "likelihood", "P(A|B)", "posterior"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_05",
+      "query": "What parameters update the latent skill state in Bayesian Knowledge Tracing?",
+      "expected_passage_id": "doc_stat_bkt",
+      "reference_keywords": ["P(G)", "P(S)", "P(T)", "latent"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_06",
+      "query": "Where does glycolysis take place and how much ATP does it net?",
+      "expected_passage_id": "doc_bio_glycolysis",
+      "reference_keywords": ["cytosol", "pyruvate", "2 ATP"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_07",
+      "query": "Which stage produces 28 to 34 ATP using chemiosmosis and ATP synthase?",
+      "expected_passage_id": "doc_bio_oxphos",
+      "reference_keywords": ["oxidative phosphorylation", "ATP synthase", "inner mitochondrial membrane"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_08",
+      "query": "What is a common clue that a reading comprehension option is an unsupported distractor?",
+      "expected_passage_id": "doc_eng_reading",
+      "reference_keywords": ["extreme absolutes", "always", "never", "distractor"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_09",
+      "query": "How is impulse related to net force and linear momentum?",
+      "expected_passage_id": "doc_phys_newtons",
+      "reference_keywords": ["momentum", "dp/dt", "integral"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_10",
+      "query": "State the quotient rule formula for differentiating u/v.",
+      "expected_passage_id": "doc_calc_rules",
+      "reference_keywords": ["(u'*v - u*v')", "v^2", "Quotient Rule"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_11",
+      "query": "How do you differentiate using the instantaneous slope limit definition?",
+      "expected_passage_id": "doc_calc_chain",
+      "reference_keywords": ["limit", "h->0", "rate of change"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_12",
+      "query": "What is the time and auxiliary space complexity of Merge Sort?",
+      "expected_passage_id": "doc_cs_precond",
+      "reference_keywords": ["O(n log n)", "O(n)"],
+      "answerable": true
+    },
+    {
+      "query_id": "eval_13",
+      "query": "What caused the collapse of the Bronze Age Mediterranean trade networks in 1177 BCE?",
+      "expected_passage_id": null,
+      "reference_keywords": [],
+      "answerable": false
+    },
+    {
+      "query_id": "eval_14",
+      "query": "Explain Kubernetes Horizontal Pod Autoscaler custom metrics YAML configuration.",
+      "expected_passage_id": null,
+      "reference_keywords": [],
+      "answerable": false
+    },
+    {
+      "query_id": "eval_15",
+      "query": "What are the tax depreciation schedules under MACRS for commercial real estate?",
+      "expected_passage_id": null,
+      "reference_keywords": [],
+      "answerable": false
+    }
+  ]
+}
+

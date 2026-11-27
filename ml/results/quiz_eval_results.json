@@ -1,0 +1,12 @@
+{
+  "ai_mode": "mock",
+  "cases_tested": 4,
+  "total_requested": 17,
+  "total_generated": 17,
+  "total_schema_valid": 17,
+  "schema_validity_rate": 1,
+  "option_answer_consistency_rate": 1,
+  "kb_test_records": 1,
+  "verified_answer_key_accuracy": 1.0,
+  "note": "Mock mode validates structural quiz generation & schema consistency offline; it must not be reported as Claude LLM reasoning accuracy."
+}
